@@ -23,3 +23,9 @@ When one builds the project, the output will be a new directory called `/build`.
   include
     *.[c,cpp,h]
 ```
+
+###Make system
+The Makefile system uses the following variables:
+* `CORE` - The directory that contains the core code.
+* `CORESRCS` - source file names for the core code.
+* `CIOREOBJS` - object file names for the core code.
