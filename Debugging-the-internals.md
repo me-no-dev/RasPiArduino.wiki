@@ -7,7 +7,8 @@ $ sudo gdbserver localhost:10000 ./test1
 On the Linux PC on which the cross compiles are being tested, run:
 
 ```
-$ ddd --debugger ./test1
+$ ddd --debugger /usr/local/dev/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin/arm-linux-gnueabihf-gdb
+ ./test1
 ```
 
 In the ddd command window enter:
