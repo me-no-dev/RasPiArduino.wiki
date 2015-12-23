@@ -116,7 +116,6 @@ We are now going to configure the avahi subsystem to know about a new Arduino ba
 ```
 $ sudo cp arduino.service /etc/avahi/services/arduino.service
 $ sudo service avahi-daemon restart
-$
 ```
 
 Next we need to install some tools into the path:
@@ -129,8 +128,13 @@ And finally, the telnet package is also a prereq.
 
 ```
 $ sudo apt-get install telnet
-$
 ```
 
 When the deployment from the Arduino IDE executes, we will be prompted for the `root` password of the root user on the Pi.  If you don't know that password, reset it now.
+
+###Testing the installation
+On the PC, change to the `/usr/local/bin/arduino-1.6.7` directory and run `arduino`.  The Arduino IDE will start.  From the Tools menu, select `Board -> RaspberryPi` or `Board -> RaspberryPi B+/2`.  From the Tools menu you should also be able to find your Pi listed.
+
+
+
 
