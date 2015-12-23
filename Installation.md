@@ -75,3 +75,62 @@ $ git clone https://github.com/raspberrypi/tools
 ...
 $
 ```
+
+Our last step on the PC is to associate the new tool-chain with the tools to be used by the Arduino IDE.  We do this by creating a link between the Arduino IDE directories and the newly extracted tools.
+
+Change directory to
+```
+$ cd /usr/local/bin/arduino-1.6.7/hardware/RaspberryPi/piduino/tools
+$
+```
+
+Now create a symbolic link from arm-linux-gnueabihf to /usr/local/dev/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64
+
+```
+$ sudo ln -s /usr/local/dev/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64 arm-linux-gnueabihf
+$
+```
+
+Now we can move on to the Pi configuration.
+
+####Configure the Pi
+First we open a terminal window onto the Pi.
+
+Next we need to download a temporary copy of the Arduino project.  We will do this in `/tmp`.
+
+```
+$ cd /tmp
+$ sudo git clone https://github.com/me-no-dev/RasPiArduino
+...
+$
+```
+
+Next we change into the extracted project's `tools` directory:
+
+```
+$ cd /tmp/RasPiArduino/tools
+```
+
+We are now going to configure the avahi subsystem to know about a new Arduino based service.  This subsystem knows how to publish information over the LAN via a broadcast mechanism.  This will allow the Arduino IDE to dynamically locate the Pis on which the Arduino sketches can run.
+
+```
+$ sudo cp arduino.service /etc/avahi/services/arduino.service
+$ sudo service avahi-daemon restart
+$
+```
+
+Next we need to install some tools into the path:
+```
+$ sudo cp /tmp/RasPiArduino/tools/arpi_bins /usr/local/bin
+$ sudo ln -s /usr/local/bin/run-avrdude /usr/bin/run-avrdude
+```
+
+And finally, the telnet package is also a prereq.
+
+```
+$ sudo apt-get install telnet
+$
+```
+
+When the deployment from the Arduino IDE executes, we will be prompted for the `root` password of the root user on the Pi.  If you don't know that password, reset it now.
+
