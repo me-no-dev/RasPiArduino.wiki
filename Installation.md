@@ -141,6 +141,44 @@ $ arduino
 
 ![Tools menu](images/ToolsMenu.png)
 
+Now we need a sketch to test.  An example would be:
+
+```
+void setup() {
+  Console.print("Hello from RasPi\n");
+}
+
+void loop() {
+  Console.print(millis());
+  Console.print("\n");
+  delay(1000);
+}
+```
+
+It is assumed that you are familiar with using the Arduino IDE with Arduino boards so no further instructions will be supplied on writing sketches or using the general features of the Arduino IDE.  When you verify the sketch, the result should be `Done compiling`.  Next you can test the `Upload` feature.  This will make a network request to the Pi, copy the compiled application and start it running.  You will get a message back saying `Sketch Started`.  If you now run the Serial Monitor, a connection will be made to the Pi and you will see the output from the running sketch.
+
+If the sketch output is not being sent to the Serial Monitor, its output can be found in `/run/sketch.log` on the Pi.  This file can be tailed to follow the progress.
+
+###Copying the executable
+When you have performed your testing and wish to get a stand-alone executable for running on the Pi without an IDE being present, you can execute the `Sketch > Export compiled Binary` menu command from the IDE.  This will create a file called `<sketch>.ino.<piType>.bin` in the same directory where you saved the sketch.  This file is a Pi native executable.  If you copy that to the Pi (eg. using FTP or other file transfer technique) then you can run it as you desire.
+
+----
+
+###Problem reporting and Troubleshooting
+It is still very early days in the project however we are very interested to hear about problems.  The best way to report a problem is to create an issue in Github against the [project](https://github.com/me-no-dev/RasPiArduino/issues).
+
+Depending on the nature of the problem, if we have seen common patterns of such and while we work upon a fix, here are some tests and circumventions.
+
+####Switch on full diagnostics
+If there are problems with the IDE compiling or uploading, switch on full logs of these aspects from within the `File > Preferences` dialog.  Within there you will find a couple of check boxes on the line labeled `Show verbose output during...`.  Select both boxes and re-run the task.  Include the output in any problem reports as needed.
+
+####No Port entry
+If under the `Tools > Port` menu, no Pi is listed but yet you believe that your Pi is running fine and on the network, on the PC run `avahi-browse -a` and look for a service called `_arduino._tcp`.  If that is not present, that may mean that your Pi can not be found on the broadcast network.
+
+
+
+
+
 
 
 
