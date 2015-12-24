@@ -13,16 +13,16 @@ The configuration of our story will come in two parts.  There is configuration t
 ----
 
 ####Install the latest Arduino IDE
-In this step you need to install the latest Arduino IDE.  This can be freely downloaded from the [Arduino](https://www.arduino.cc/en/Main/Software) website.  Since we are illustrating Linux here, download one of either the 32 bit or 64 bit Linux variants.  I am going to assume the 64 bit version.  At the time of writing, the download arrived as a single file called `arduino-1.6.7-linux64.tar.xz`.  Our goal is to install our Arduino IDE into the directory `/usr/local/bin`.  Now we execute the command:
+In this step you need to install the latest Arduino IDE.  This can be freely downloaded from the [Arduino](https://www.arduino.cc/en/Main/Software) website.  Since we are illustrating Linux here, download one of either the 32 bit or 64 bit Linux variants.  I am going to assume the 64 bit version.  At the time of writing, the download arrived as a single file called `arduino-1.6.7-linux64.tar.xz`.  Our goal is to install our Arduino IDE into the directory `/usr/local`.  Now we execute the command:
 
 ```
-$ sudo tar -xvf arduino-1.6.7-linux64.tar.xz --directory /usr/local/bin
+$ sudo tar -xvf arduino-1.6.7-linux64.tar.xz --directory /usr/local
 ```
 
-The result will be a new directory called `/usr/local/bin/arduino-1.6.7`.  This is the Arduino install home directory.  It is within there that you will find the program called `arduino` which, if started, would launch the Arduino IDE.  However, we have more work to do yet.
+The result will be a new directory called `/usr/local/arduino-1.6.7`.  This is the Arduino install home directory.  It is within there that you will find the program called `arduino` which, if started, would launch the Arduino IDE.  However, we have more work to do yet.
 
 ####Configure the IDE to know about a new board type called "RaspberryPI"
-Change to the Arduino IDE home directory (`/usr/local/bin/arduino-1.6.7`) and then into the `hardware` directory.  It is here that information about different platforms that the IDE can target is located.  From there, create a new folder called `RaspberryPi`.
+Change to the Arduino IDE home directory (`/usr/local/arduino-1.6.7`) and then into the `hardware` directory.  It is here that information about different platforms that the IDE can target is located.  From there, create a new folder called `RaspberryPi`.
 
 ```
 $ sudo mkdir RaspberryPi
@@ -33,7 +33,7 @@ Change into that directory.
 ```
 $ cd RaspberryPi
 $ pwd
-/usr/local/bin/arduino-1.6.7/hardware/RaspberryPi
+/usr/local/arduino-1.6.7/hardware/RaspberryPi
 $
 ```
 
@@ -47,7 +47,6 @@ The result will be a new directory called `piduino`.  We want to change into tha
 
 ```
 $ cd piduino
-$
 ```
 
 We will find a number of files that start with `platform.txt`.
@@ -62,7 +61,6 @@ Care is needed here.  The `platform.txt` is the Arduino IDE configuration file u
 
 ```
 $ sudo mv platform.txt.arm-linux-gnueabihf platform.txt
-$
 ```
 
 ####Install the ARM compiler tool-chain
@@ -80,7 +78,7 @@ Our last step on the PC is to associate the new tool-chain with the tools to be 
 
 Change directory to
 ```
-$ cd /usr/local/bin/arduino-1.6.7/hardware/RaspberryPi/piduino/tools
+$ cd /usr/local/arduino-1.6.7/hardware/RaspberryPi/piduino/tools
 $
 ```
 
@@ -96,7 +94,7 @@ Now we can move on to the Pi configuration.
 ####Configure the Pi
 First we open a terminal window onto the Pi.
 
-Next we need to download a temporary copy of the Arduino project.  We will do this in `/tmp`.
+Next we need to download a temporary copy of the RasPiArduino project.  We will do this in `/tmp`.
 
 ```
 $ cd /tmp
@@ -131,6 +129,13 @@ $ sudo apt-get install telnet
 ```
 
 When the deployment from the Arduino IDE executes, we will be prompted for the `root` password of the root user on the Pi.  If you don't know that password, reset it now.
+
+We are now finished with the temporary extraction of the RasPiArduino project and can delete it.
+
+```
+$ sudo rm -rf /tmp/RasPiArduino
+```
+
 
 ###Testing the installation
 On the PC, change to the `/usr/local/bin/arduino-1.6.7` directory and start `arduino`.  The Arduino IDE will start.  From the Tools menu, select `Board -> RaspberryPi` or `Board -> RaspberryPi B+/2`.  From the Tools menu you should also be able to find your Pi listed.
