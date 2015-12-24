@@ -139,6 +139,8 @@ On the PC, change to the `/usr/local/bin/arduino-1.6.7` directory and start `ard
 $ arduino
 ```
 
+![Tools menu](images/ToolsMenu.png)
+
 
 
 
