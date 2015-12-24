@@ -133,7 +133,12 @@ $ sudo apt-get install telnet
 When the deployment from the Arduino IDE executes, we will be prompted for the `root` password of the root user on the Pi.  If you don't know that password, reset it now.
 
 ###Testing the installation
-On the PC, change to the `/usr/local/bin/arduino-1.6.7` directory and run `arduino`.  The Arduino IDE will start.  From the Tools menu, select `Board -> RaspberryPi` or `Board -> RaspberryPi B+/2`.  From the Tools menu you should also be able to find your Pi listed.
+On the PC, change to the `/usr/local/bin/arduino-1.6.7` directory and start `arduino`.  The Arduino IDE will start.  From the Tools menu, select `Board -> RaspberryPi` or `Board -> RaspberryPi B+/2`.  From the Tools menu you should also be able to find your Pi listed.
+
+```
+$ arduino
+```
+
 
 
 
