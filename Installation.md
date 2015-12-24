@@ -19,10 +19,12 @@ In this step you need to install the latest Arduino IDE.  This can be freely dow
 $ sudo tar -xvf arduino-1.6.7-linux64.tar.xz --directory /usr/local
 ```
 
-The result will be a new directory called `/usr/local/arduino-1.6.7`.  This is the Arduino install home directory.  It is within there that you will find the program called `arduino` which, if started, would launch the Arduino IDE.  However, we have more work to do yet.
+The result will be a new directory called `/usr/local/arduino-1.6.7`.  This is the Arduino install home directory.  It is within there that you will find the program called `arduino` which, if started, would launch the Arduino IDE.  However, we have more work yet to do.
+
+----
 
 ####Configure the IDE to know about a new board type called "RaspberryPI"
-Change to the Arduino IDE home directory (`/usr/local/arduino-1.6.7`) and then into the `hardware` directory.  It is here that information about different platforms that the IDE can target is located.  From there, create a new folder called `RaspberryPi`.
+Change to the Arduino IDE home directory (`/usr/local/arduino-1.6.7`) and then into the `hardware` sub-directory.  It is here that information about different platforms that the IDE can target is located.  From there, create a new folder called `RaspberryPi`.
 
 ```
 $ sudo mkdir RaspberryPi
@@ -63,6 +65,8 @@ Care is needed here.  The `platform.txt` is the Arduino IDE configuration file u
 $ sudo mv platform.txt.arm-linux-gnueabihf platform.txt
 ```
 
+----
+
 ####Install the ARM compiler tool-chain
 A standard C/C++ compiler on an Intel based Linux PC doesn't know how to compile to generate ARM executable code that will run on a Pi.  As such, we need to download the set of tools that run on an Intel Linux machine but generate ARM code.  Fortunately, the good folks over at Raspberry Pi have packaged these tools for us.  The repository for the tools can be found on [Github](https://github.com/raspberrypi/tools).  We recommend creating a directory at `/user/local/dev` and cloning the repository there.
 
@@ -76,13 +80,12 @@ $
 
 Our last step on the PC is to associate the new tool-chain with the tools to be used by the Arduino IDE.  We do this by creating a link between the Arduino IDE directories and the newly extracted tools.
 
-Change directory to
+Change directory to:
 ```
 $ cd /usr/local/arduino-1.6.7/hardware/RaspberryPi/piduino/tools
-$
 ```
 
-Now create a symbolic link from arm-linux-gnueabihf to /usr/local/dev/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64
+Now create a symbolic link from `arm-linux-gnueabihf` to `/usr/local/dev/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64`
 
 ```
 $ sudo ln -s /usr/local/dev/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64 arm-linux-gnueabihf
@@ -109,7 +112,7 @@ Next we change into the extracted project's `tools` directory:
 $ cd /tmp/RasPiArduino/tools
 ```
 
-We are now going to configure the avahi subsystem to know about a new Arduino based service.  This subsystem knows how to publish information over the LAN via a broadcast mechanism.  This will allow the Arduino IDE to dynamically locate the Pis on which the Arduino sketches can run.
+We are now going to configure the `avahi` subsystem to know about a new Arduino based service.  This subsystem knows how to publish information over the LAN via a broadcast mechanism.  This will allow the Arduino IDE to dynamically locate the Pis on which the Arduino sketches can run.
 
 ```
 $ sudo cp arduino.service /etc/avahi/services/arduino.service
@@ -122,7 +125,7 @@ $ sudo cp /tmp/RasPiArduino/tools/arpi_bins /usr/local/bin
 $ sudo ln -s /usr/local/bin/run-avrdude /usr/bin/run-avrdude
 ```
 
-And finally, the telnet package is also a prereq.
+And finally, the `telnet` package is also a pre-requsite.
 
 ```
 $ sudo apt-get install telnet
@@ -136,6 +139,7 @@ We are now finished with the temporary extraction of the RasPiArduino project an
 $ sudo rm -rf /tmp/RasPiArduino
 ```
 
+----
 
 ###Testing the installation
 On the PC, change to the `/usr/local/bin/arduino-1.6.7` directory and start `arduino`.  The Arduino IDE will start.  From the Tools menu, select `Board -> RaspberryPi` or `Board -> RaspberryPi B+/2`.  From the Tools menu you should also be able to find your Pi listed.
@@ -160,9 +164,13 @@ void loop() {
 }
 ```
 
-It is assumed that you are familiar with using the Arduino IDE with Arduino boards so no further instructions will be supplied on writing sketches or using the general features of the Arduino IDE.  When you verify the sketch, the result should be `Done compiling`.  Next you can test the `Upload` feature.  This will make a network request to the Pi, copy the compiled application and start it running.  You will get a message back saying `Sketch Started`.  If you now run the Serial Monitor, a connection will be made to the Pi and you will see the output from the running sketch.
+This sketch says hello at the start and then logs the time since Pi boot to the console every second.
+
+It is assumed that you are familiar with using the Arduino IDE with Arduino boards so no further instructions will be supplied on writing sketches or using the general features of the Arduino IDE.  When you verify the sketch, the result should be `Done compiling`.  Next you can test the Upload feature.  This will make a network request to the Pi, copy the compiled application and start it running.  You will get a message back saying `Sketch Started`.  If you now run the Serial Monitor, a connection will be made to the Pi and you will see the output from the running sketch.
 
 If the sketch output is not being sent to the Serial Monitor, its output can be found in `/run/sketch.log` on the Pi.  This file can be tailed to follow the progress.
+
+----
 
 ###Copying the executable
 When you have performed your testing and wish to get a stand-alone executable for running on the Pi without an IDE being present, you can execute the `Sketch > Export compiled Binary` menu command from the IDE.  This will create a file called `<sketch>.ino.<piType>.bin` in the same directory where you saved the sketch.  This file is a Pi native executable.  If you copy that to the Pi (eg. using FTP or other file transfer technique) then you can run it as you desire.
