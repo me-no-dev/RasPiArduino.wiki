@@ -2,3 +2,5 @@ In principle, all existing Arduino sketches should be able to run without modifi
 
 * LiquidCrystal
 * DHT22
+* Adafruit GFX
+* Adafruit PCD8544

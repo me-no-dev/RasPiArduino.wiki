@@ -8,3 +8,9 @@ The current compilation flags for a source file include the following:
 * `-Wall` - Enable all warnings
 * `-Winline` - Warning about inline functions not being inlined
 * `-pipe` - Uses Unix pipes for passing data between stages of compilation as opposed to files
+
+
+See also:
+
+* Arduino.cc - [Customizing the Arduino IDE](http://playground.arduino.cc/Main/CustomizeArduinoIDE)
+* [Arduino IDE 1.5 3rd party Hardware specification](https://github.com/arduino/Arduino/wiki/Arduino-IDE-1.5-3rd-party-Hardware-specification)
